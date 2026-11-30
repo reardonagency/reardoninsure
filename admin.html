@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Site Admin | Reardon Agency</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root { --navy:#00063b; --gold:#e8b923; --gold-dark:#a47f08; --ink:#1f2937; --muted:#6b7280; --line:#d9dde4; --bg:#f4f6f9; --ok:#15803d; --bad:#b91c1c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:var(--navy); color:#fff; padding:18px 20px; }
+    header h1 { margin:0; font-size:1.15rem; font-weight:600; }
+    header p { margin:4px 0 0; font-size:.85rem; color:rgba(255,255,255,.7); }
+    main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:18px; }
+    h2 { margin:0 0 6px; font-size:1.05rem; }
+    .sub { margin:0 0 16px; color:var(--muted); font-size:.9rem; }
+    label { display:block; font-weight:600; font-size:.9rem; margin:14px 0 6px; }
+    select, input[type=password], input[type=text] { width:100%; padding:11px 12px; border:1.5px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+    select:focus, input:focus { outline:none; border-color:var(--navy); }
+    button, .btn { display:inline-block; border:0; border-radius:8px; padding:11px 18px; font:600 .95rem system-ui,sans-serif; cursor:pointer; text-decoration:none; }
+    .primary { background:var(--gold); color:var(--navy); }
+    .primary:hover { filter:brightness(.95); }
+    .ghost { background:#fff; color:var(--navy); border:1.5px solid var(--navy); }
+    .link { background:none; color:var(--muted); padding:6px 0; font-weight:500; text-decoration:underline; }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .note { font-size:.85rem; color:var(--muted); margin-top:8px; }
+    .pill { display:inline-block; border-radius:999px; padding:3px 11px; font-size:.78rem; font-weight:700; }
+    .pill.on { background:#dcfce7; color:var(--ok); } .pill.off { background:#e5e7eb; color:#4b5563; } .pill.warn { background:#fef3c7; color:#92400e; }
+    .msg { margin-top:14px; padding:12px 14px; border-radius:8px; font-size:.92rem; display:none; }
+    .msg.ok { display:block; background:#dcfce7; color:#14532d; } .msg.bad { display:block; background:#fee2e2; color:#7f1d1d; } .msg.info { display:block; background:#e0f2fe; color:#0c4a6e; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    td, th { text-align:left; padding:9px 6px; border-top:1px solid var(--line); vertical-align:top; }
+    th { border-top:0; color:var(--muted); font-weight:600; font-size:.8rem; }
+    ol { margin:8px 0 0 20px; padding:0; } li { margin-bottom:6px; }
+    details { margin-top:14px; } summary { cursor:pointer; font-weight:600; color:var(--navy); }
+    code { background:#eef1f5; padding:1px 6px; border-radius:5px; font-size:.88em; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Reardon Agency &middot; Site Admin</h1>
+  <p>Turn the seasonal look and the homepage Spotlight on, off or to a different one. Not linked from the website.</p>
+</header>
+<main>
+
+  <!-- 1. CONNECT -->
+  <section class="card" id="connectCard">
+    <h2>1. Connect</h2>
+    <p class="sub">This page can only change anything if you give it your private GitHub key. The key is saved only in this browser on this computer, and the page is useless to anyone without it.</p>
+    <div id="connectForm">
+      <label for="tok">Your GitHub key</label>
+      <input type="password" id="tok" placeholder="github_pat_..." autocomplete="off">
+      <div class="row"><button class="primary" id="connectBtn">Connect</button></div>
+      <details>
+        <summary>How do I get the key? (one-time, about 2 minutes)</summary>
+        <ol>
+          <li>Open <b>github.com</b> and make sure you are signed in as <b>reardonagency</b>.</li>
+          <li>Click your picture (top right) &rarr; <b>Settings</b> &rarr; scroll down to <b>Developer settings</b> &rarr; <b>Personal access tokens</b> &rarr; <b>Fine-grained tokens</b> &rarr; <b>Generate new token</b>.</li>
+          <li>Name it <code>Site Admin</code>. Expiration: <b>1 year</b>.</li>
+          <li><b>Repository access</b>: choose <b>Only select repositories</b> &rarr; pick <b>reardoninsure</b>.</li>
+          <li><b>Permissions</b> &rarr; <b>Repository permissions</b> &rarr; <b>Contents</b> &rarr; set to <b>Read and write</b>. Leave everything else alone.</li>
+          <li>Click <b>Generate token</b>, copy it (you only see it once) and paste it above.</li>
+        </ol>
+        <p class="note">This key can only edit the website&rsquo;s files, nothing else on your GitHub account. If you ever lose the device, delete the key on that same GitHub page and nothing can be changed.</p>
+      </details>
+    </div>
+    <div id="connectedBox" class="hidden">
+      <span class="pill on">Connected</span> <span class="note" id="whoami"></span>
+      <div><button class="link" id="forgetBtn">Disconnect this browser</button></div>
+    </div>
+    <div class="msg" id="connectMsg"></div>
+  </section>
+
+  <!-- 2. CONTROLS -->
+  <section class="card hidden" id="controlCard">
+    <h2>2. What should the website show?</h2>
+    <p class="sub">Changes go live about 2&ndash;3 minutes after you press Save.</p>
+
+    <label for="themeSel">Seasonal look (colors, snow, decorations)</label>
+    <select id="themeSel"></select>
+    <p class="note" id="themeAuto"></p>
+
+    <label for="spotSel">Homepage Spotlight banner</label>
+    <select id="spotSel"></select>
+    <p class="note" id="spotAuto"></p>
+
+    <div class="row">
+      <button class="ghost" id="previewBtn">Preview on the site</button>
+      <button class="primary" id="saveBtn">Save &amp; publish</button>
+    </div>
+    <p class="note">&ldquo;Preview&rdquo; opens the homepage in a new tab showing your choices without publishing anything. Close that tab (or click &ldquo;exit&rdquo; in its corner) when you&rsquo;re done.</p>
+    <div class="msg" id="saveMsg"></div>
+  </section>
+
+  <!-- 3. LIBRARY -->
+  <section class="card hidden" id="libCard">
+    <h2>Saved Spotlights</h2>
+    <p class="sub">Every Spotlight ever made is kept here so it can be reused.</p>
+    <table>
+      <thead><tr><th>Spotlight</th><th>Runs on &ldquo;Auto&rdquo; in</th><th>Numbers checked</th></tr></thead>
+      <tbody id="libBody"></tbody>
+    </table>
+    <p class="note">Reusing one in a later year? The statistics in it were true when written. If it says &ldquo;recheck,&rdquo; ask Claude to refresh the numbers first.</p>
+  </section>
+
+  <section class="card hidden" id="themeCard">
+    <h2>Saved seasonal looks</h2>
+    <table>
+      <thead><tr><th>Look</th><th>Runs on &ldquo;Auto&rdquo;</th></tr></thead>
+      <tbody>
+        <tr><td>Thanksgiving</td><td>All of November</td></tr>
+        <tr><td>Winter Holidays</td><td>December 1 through January 6</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Outside those dates, &ldquo;Auto&rdquo; shows the normal site. A new look (Fourth of July, spring, etc.) can be added any time by asking Claude.</p>
+  </section>
+</main>
+
+<script>window.RA_NO_APPLY = true;</script>
+<script src="seasonal.js"></script>
+<script src="spotlights.js"></script>
+<script>
+(function () {
+  var REPO = 'reardonagency/reardoninsure', FILE = 'site-settings.json', BRANCH = 'main';
+  var $ = function (id) { return document.getElementById(id); };
+  var TOKEN_KEY = 'ra_admin_token';
+  var token = null, fileSha = null, saved = { theme: 'auto', spotlight: 'auto' };
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  function tokenGet() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
+  function tokenSet(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {} }
+  function tokenDel() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+  function say(el, kind, text) { el.className = 'msg ' + kind; el.textContent = text; }
+  function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
+  function unb64(s) { return decodeURIComponent(escape(atob(s.replace(/\n/g, '')))); }
+
+  function api(method, body) {
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + FILE + (method === 'GET' ? '?ref=' + BRANCH + '&t=' + Date.now() : ''), {
+      method: method,
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+  }
+
+  function labelAuto(id) { return id === 'off' ? 'nothing' : (RASpotlight.SPOTLIGHTS[id] ? RASpotlight.SPOTLIGHTS[id].name : id); }
+  function themeLabel(id) { return id === 'off' ? 'the normal site (no seasonal look)' : (RASeasonal.THEMES[id] ? RASeasonal.THEMES[id].name : id); }
+
+  function fillSelects() {
+    var ts = '<option value="auto">Auto (follows the calendar)</option><option value="off">Off (normal site, no decorations)</option>';
+    Object.keys(RASeasonal.THEMES).forEach(function (k) { ts += '<option value="' + k + '">' + RASeasonal.THEMES[k].name + '</option>'; });
+    $('themeSel').innerHTML = ts;
+    var ss = '<option value="auto">Auto (changes each month)</option><option value="off">Off (hide the Spotlight banner)</option>';
+    RASpotlight.ORDER.forEach(function (k) { ss += '<option value="' + k + '">' + RASpotlight.SPOTLIGHTS[k].name + '</option>'; });
+    $('spotSel').innerHTML = ss;
+    $('themeSel').value = saved.theme; $('spotSel').value = saved.spotlight;
+    if (!$('themeSel').value) $('themeSel').value = 'auto';
+    if (!$('spotSel').value) $('spotSel').value = 'auto';
+    autoNotes();
+  }
+  function autoNotes() {
+    var r = RASeasonal.resolve({ theme: 'auto', spotlight: 'auto' });
+    $('themeAuto').innerHTML = 'Today &ldquo;Auto&rdquo; would show: <b>' + themeLabel(r.theme) + '</b>.';
+    $('spotAuto').innerHTML = 'Today &ldquo;Auto&rdquo; would show: <b>' + labelAuto(r.spotlight) + '</b>.';
+  }
+  function fillLibrary() {
+    var thisYear = new Date().getFullYear();
+    var byId = {};
+    for (var m = 1; m <= 12; m++) { var id = RASeasonal.autoSpotlight(new Date(2026, m - 1, 15)); if (id !== 'off') byId[id] = MONTHS[m - 1]; }
+    $('libBody').innerHTML = RASpotlight.ORDER.map(function (k) {
+      var s = RASpotlight.SPOTLIGHTS[k];
+      var stale = thisYear > s.statsAsOf ? ' <span class="pill warn">recheck</span>' : '';
+      return '<tr><td>' + s.name + '</td><td>' + (byId[k] || 'Never (manual only)') + '</td><td>' + s.statsAsOf + stale + '</td></tr>';
+    }).join('');
+  }
+
+  function showConnected(name) {
+    $('connectForm').classList.add('hidden'); $('connectedBox').classList.remove('hidden');
+    $('whoami').textContent = name || '';
+    ['controlCard', 'libCard', 'themeCard'].forEach(function (id) { $(id).classList.remove('hidden'); });
+    $('connectMsg').className = 'msg';
+  }
+  function showDisconnected() {
+    $('connectForm').classList.remove('hidden'); $('connectedBox').classList.add('hidden');
+    ['controlCard', 'libCard', 'themeCard'].forEach(function (id) { $(id).classList.add('hidden'); });
+  }
+
+  async function load() {
+    var r = await api('GET');
+    if (r.status === 401 || r.status === 403 || r.status === 404) {
+      throw new Error(r.status === 404 ? 'The key can’t see the website’s files. Make sure it was created for the reardoninsure repository with Contents access.' : 'GitHub did not accept that key. It may be wrong or expired.');
+    }
+    if (!r.ok) throw new Error('GitHub returned an error (' + r.status + '). Try again in a minute.');
+    var j = await r.json();
+    fileSha = j.sha;
+    try { saved = Object.assign({ theme: 'auto', spotlight: 'auto' }, JSON.parse(unb64(j.content))); } catch (e) { saved = { theme: 'auto', spotlight: 'auto' }; }
+    fillSelects(); fillLibrary();
+  }
+
+  async function connect(t) {
+    token = t;
+    try {
+      await load();
+      tokenSet(t);
+      showConnected('Settings loaded from the live site.');
+    } catch (e) {
+      token = null; showDisconnected();
+      say($('connectMsg'), 'bad', e.message || String(e));
+    }
+  }
+
+  $('connectBtn').addEventListener('click', function () {
+    var t = $('tok').value.trim();
+    if (!t) { say($('connectMsg'), 'bad', 'Paste your GitHub key first.'); return; }
+    say($('connectMsg'), 'info', 'Checking the key...');
+    connect(t);
+  });
+  $('tok').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('connectBtn').click(); });
+  $('forgetBtn').addEventListener('click', function () { tokenDel(); token = null; $('tok').value = ''; showDisconnected(); });
+
+  $('previewBtn').addEventListener('click', function () {
+    window.open('/?preview_theme=' + encodeURIComponent($('themeSel').value) + '&preview_spotlight=' + encodeURIComponent($('spotSel').value), '_blank');
+  });
+
+  $('saveBtn').addEventListener('click', async function () {
+    var btn = $('saveBtn'); btn.disabled = true;
+    var next = { theme: $('themeSel').value, spotlight: $('spotSel').value };
+    say($('saveMsg'), 'info', 'Saving...');
+    try {
+      var r0 = await api('GET'); if (!r0.ok) throw new Error('Could not read the current settings (' + r0.status + ').');
+      fileSha = (await r0.json()).sha;
+      var r = await api('PUT', {
+        message: 'Site settings: theme=' + next.theme + ', spotlight=' + next.spotlight + ' (via admin page)',
+        content: b64(JSON.stringify(next, null, 2) + '\n'), sha: fileSha, branch: BRANCH
+      });
+      if (r.status === 403 || r.status === 401) throw new Error('This key can read but not change the website. Make a new key and set Contents to “Read and write.”');
+      if (!r.ok) throw new Error('Could not save (' + r.status + '). Try again.');
+      var j = await r.json(); fileSha = j.content && j.content.sha; saved = next;
+      say($('saveMsg'), 'ok', 'Saved. It will be live on reardoninsure.com in about 2–3 minutes (then refresh the site to see it).');
+    } catch (e) { say($('saveMsg'), 'bad', e.message || String(e)); }
+    btn.disabled = false;
+  });
+
+  fillSelects(); fillLibrary();
+  var existing = tokenGet();
+  if (existing) { say($('connectMsg'), 'info', 'Reconnecting...'); connect(existing); }
+})();
+</script>
+</body>
+</html>

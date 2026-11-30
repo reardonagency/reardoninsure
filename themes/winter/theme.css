@@ -1,0 +1,240 @@
+/* ============================================================
+   WINTER HOLIDAYS THEME (seasonal overlay)
+   Loaded LAST on every page by seasonal.js, only while this theme
+   is active (see site-settings.json / admin.html). It only overrides
+   colors and adds falling snow, ornaments, a tree, a gingerbread man,
+   icicles under the menu and a holly garland above the footer;
+   nothing in shared-styles.css is edited.
+   Art (all CC0 / public domain, via Wikimedia Commons; originals kept
+   in themes/winter/source/):
+     ornaments + holly ........ "Christmasornaments.png" (CC0)
+     tree ..................... "Christmas tree 02.svg" (CC0)
+     gingerbread man .......... "Gingerbread man.svg" (CC0)
+     snowflake (snow layers) .. "Snowflake Pinhead icon.svg" (CC0)
+     icicles .................. "Icicles Pinhead icon.svg" (CC0)
+     holly garland ............ "Holly-161840 1280.png" (CC0)
+   ============================================================ */
+
+:root {
+  --navy: #0e3b2c;
+  --navy-mid: #1c6a4c;
+  --navy-light: #1c6a4c;
+  --gold: #f0b429;
+  --gold-dark: #c4880a;
+  --gold-light: #f7d27a;
+  --off-white: #f4f9f7;
+  --light-gray: #d3e0dc;
+  --mid-gray: #738a84;
+  --dark: #06211a;
+  --text: #2a3f39;
+  --shadow-sm: 0 2px 8px rgba(14,59,44,0.10);
+  --shadow-md: 0 8px 32px rgba(14,59,44,0.14);
+  --shadow-lg: 0 20px 60px rgba(14,59,44,0.20);
+  --shadow-gold: 0 4px 20px rgba(240,180,41,0.35);
+}
+
+body { background: #f8fcfb; }
+
+/* ---- Nav ---- */
+body > nav {
+  background: rgba(6,33,26,0.97);
+  border-bottom-color: rgba(240,180,41,0.32);
+}
+[style*="#e8b923"] { color: var(--gold) !important; }
+
+/* icicles hanging from the bottom of the menu bar */
+body > nav::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  height: 20px;
+  background: url("icicles.png") repeat-x left top;
+  background-size: auto 20px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---- Hardcoded blue gradients -> evergreen ---- */
+body .hero,
+body .spotlight-banner,
+body .article-hero-image {
+  background: linear-gradient(135deg, #06211a 0%, #0e3b2c 55%, #1c6a4c 100%);
+}
+body .hero-glow { background: radial-gradient(circle, rgba(240,180,41,0.16) 0%, transparent 70%); }
+body .sidebar-cta,
+body [style*="#042a88"] {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%) !important;
+}
+body .blog-card:nth-child(4n+1) .blog-card-image { background: linear-gradient(135deg, #1c6a4c, #06211a) !important; }
+body .blog-card:nth-child(4n+2) .blog-card-image { background: linear-gradient(135deg, #8f1a22, #4a0b10) !important; }
+body .blog-card:nth-child(4n+3) .blog-card-image { background: linear-gradient(135deg, #0e3b2c, #1c6a4c) !important; }
+body .blog-card:nth-child(4n+4) .blog-card-image { background: linear-gradient(135deg, #4a0b10, #0e3b2c) !important; }
+body .modal-overlay { background: rgba(6,33,26,0.75); }
+body .compass-overlay { background: rgba(6,33,26,0.35); }
+body .cta-band p { color: rgba(14,59,44,0.75); }
+
+/* ---- Greeting pill above the homepage headline ---- */
+.hero h1::before {
+  content: "\1F384  Happy Holidays from the Reardon Agency family";
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 20px;
+  padding: 8px 18px;
+  font: 600 0.78rem/1.4 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(240,180,41,0.18);
+  border: 1px solid rgba(240,180,41,0.5);
+  border-radius: 999px;
+}
+
+/* ---- Ornaments hanging from holly, top-right of every hero.
+        Added as an extra background layer on top of each hero's own pattern
+        (the pattern is restated here unchanged). ---- */
+.page-hero::before {
+  background-image:
+    url("ornaments.png"),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero::before {
+  background-image:
+    url("ornaments.png"),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M40 40L0 0h80L40 40zm0 0L0 80h80L40 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.page-hero::before,
+.hero::before {
+  background-repeat: no-repeat, repeat;
+  background-position: right 4% top 72px, 0 0;
+  background-size: min(15vw, 160px) auto, auto;
+}
+
+/* ---- Christmas tree standing on the floor of every hero ---- */
+.hero::after,
+.page-hero::after {
+  content: "";
+  position: absolute;
+  right: 9%;
+  bottom: 0;
+  width: 72px;
+  height: 79px;
+  background: url("tree.png") no-repeat center bottom / contain;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 900px) {
+  .page-hero::before,
+  .hero::before { background-size: 120px auto, auto; }
+}
+@media (max-width: 600px) {
+  .page-hero::before,
+  .hero::before { background-position: right 2% top 70px, 0 0; background-size: 92px auto, auto; }
+  .hero::after,
+  .page-hero::after { right: 5%; width: 54px; height: 59px; }
+}
+
+/* ---- Homepage on desktop: the quote form covers the top-right corner, so the
+        gingerbread man and tree perch on the top edge of the quote form instead.
+        (On phones and tablets the form is hidden, so the ornaments/tree above are used.) ---- */
+@media (min-width: 901px) {
+  .hero::before {
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M40 40L0 0h80L40 40zm0 0L0 80h80L40 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-position: 0 0;
+    background-size: auto;
+  }
+  .hero::after { display: none; }
+  .hero-card { position: relative; }
+  .hero-card::before,
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    margin-bottom: -1px;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+  }
+  .hero-card::before { right: 28px; width: 66px; height: 77px; background-image: url("gingerbread.png"); }
+  .hero-card::after  { left: 28px;  width: 70px; height: 77px; background-image: url("tree.png"); }
+}
+
+/* ---- Holly garland across the top of the footer ---- */
+footer { position: relative; }
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -16px;
+  height: 32px;
+  background: url("garland.png") repeat-x center;
+  background-size: auto 32px;
+  pointer-events: none;
+}
+
+/* ---- Falling snow (two layers, pure CSS, never block clicks) ---- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 900;
+  pointer-events: none;
+  background-repeat: repeat;
+  will-change: transform;
+}
+body::before {
+  background-image: url("snow-a.png");
+  background-size: 480px 820px;
+  width: calc(100vw + 480px);
+  height: calc(100vh + 820px);
+  left: -480px;
+  top: -820px;
+  opacity: 0.95;
+  animation: wt-fall-a 70s linear infinite;
+}
+body::after {
+  background-image: url("snow-b.png");
+  background-size: 360px 600px;
+  width: calc(100vw + 360px);
+  height: calc(100vh + 600px);
+  left: -360px;
+  top: -600px;
+  opacity: 0.75;
+  animation: wt-fall-b 44s linear infinite;
+}
+@keyframes wt-fall-a { to { transform: translate3d(480px, 820px, 0); } }
+@keyframes wt-fall-b { to { transform: translate3d(360px, 600px, 0); } }
+
+/* ---- Page content sits ABOVE the snow, so flakes pass behind every box and never cover words. ---- */
+body .container,
+body .hero-content,
+body .page-hero-content,
+body .spotlight-inner,
+body .spotlight-stats,
+body .spotlight-myths,
+body .trust-bar > *,
+body .cta-band-inner {
+  position: relative;
+  z-index: 901;
+}
+/* Boxes that were see-through get solid colors so snow is fully hidden behind them */
+body .myth-card,
+body .credential-card,
+body .perk-card,
+body .hero-card,
+body .about-value,
+body .sola-benefit { background-color: #0f3226; }
+body .callout-box { background-color: #f3faf6; }
+body .warning-box { background-color: #fef4f4; }
+
+@media (max-width: 600px) {
+  body::after { display: none; }
+  body::before { opacity: 0.8; }
+  .hero h1::before { font-size: 0.7rem; letter-spacing: 0.05em; }
+  footer::before { height: 24px; top: -12px; background-size: auto 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { display: none; }
+}

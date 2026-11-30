@@ -543,7 +543,7 @@
       .trust-bar-inner { justify-content: center; }
     }
   </style>
-  <link rel="stylesheet" href="themes/thanksgiving/theme.css"> <!-- THANKSGIVING THEME: delete this line to restore the normal look -->
+  <script src="seasonal.js"></script> <!-- SEASONAL LOOK: seasonal.js turns the Thanksgiving / Winter themes on and off (see admin.html). Keep it as the LAST line in <head>. -->
 </head>
 <body>
 
@@ -680,74 +680,42 @@
   </div>
 </div>
 
-<!-- SPOTLIGHT BANNER — swap badge/h2/p and the modal's h4/p/hidden Campaign+_subject values for each new feature/campaign -->
+<!-- SPOTLIGHT BANNER: managed by spotlights.js + seasonal.js (pick it in admin.html). The copy inside the slot is just the default shown before the script runs. To add or edit a spotlight, edit spotlights.js. -->
+<div id="spotlight-slot" data-spotlight="december-holiday">
 <section class="spotlight-banner">
   <div class="spotlight-inner">
-    <div class="spotlight-badge">🦃 November Spotlight</div>
-    <h2>Thanksgiving Is the #1 Day for Home Cooking Fires</h2>
-    <p>The oven, the stovetop, the turkey fryer, a house full of guests — Thanksgiving puts more strain on a kitchen than any other day of the year. A few minutes of prep before the big meal, and a quick check that your home coverage still fits, can keep a great day from turning into a claim.</p>
+    <div class="spotlight-badge">🎄 Holiday Spotlight</div>
+    <h2>Candle and Christmas Tree Fires Peak in December and January</h2>
+    <p>Lights, candles, a real tree, extra guests and a living room full of gifts &mdash; the holidays add more fire and liability risk to a home than most of the year. A few minutes of prep now, and a quick check that your coverage still fits, can keep a festive season from turning into a claim.</p>
     <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
       <button type="button" class="btn btn-primary" onclick="document.getElementById('spotlightForm').style.display='block';document.getElementById('spotlightSuccess').style.display='none';openModal('spotlightModal')">Get More Info →</button>
       <a href="tel:+17192048190" class="btn" style="border:2px solid rgba(255,255,255,0.4);color:var(--white);background:transparent;">📞 Call (719) 204-8190</a>
     </div>
   </div>
-
   <div class="spotlight-stats">
-    <div class="spotlight-stat">
-      <span class="spotlight-stat-num">#1</span>
-      <span class="spotlight-stat-label">Thanksgiving is the leading day of the year for U.S. home cooking fires</span>
-    </div>
-    <div class="spotlight-stat">
-      <span class="spotlight-stat-num">1,400+</span>
-      <span class="spotlight-stat-label">home cooking fires reported to U.S. fire departments on Thanksgiving Day in 2023</span>
-    </div>
-    <div class="spotlight-stat">
-      <span class="spotlight-stat-num">80%</span>
-      <span class="spotlight-stat-label">of Thanksgiving Day home fires start with cooking</span>
-    </div>
-    <div class="spotlight-stat">
-      <span class="spotlight-stat-num">#2 &amp; #3</span>
-      <span class="spotlight-stat-label">Christmas Day and Christmas Eve, the next-worst days for home cooking fires</span>
-    </div>
+    <div class="spotlight-stat"><span class="spotlight-stat-num">143</span><span class="spotlight-stat-label">home fires a year start with Christmas trees, based on U.S. fire department reports for 2020&ndash;2024</span></div>
+    <div class="spotlight-stat"><span class="spotlight-stat-num">3 in 4</span><span class="spotlight-stat-label">Christmas tree fires happen in December or January</span></div>
+    <div class="spotlight-stat"><span class="spotlight-stat-num">12%</span><span class="spotlight-stat-label">of home candle fires happen in December, and Christmas is the peak day (January adds another 10%)</span></div>
+    <div class="spotlight-stat"><span class="spotlight-stat-num">835</span><span class="spotlight-stat-label">home fires a year start with holiday decorations other than trees, and candles cause about half of December decoration fires</span></div>
   </div>
-
   <div class="spotlight-myths">
     <h3>Myth vs. Fact</h3>
     <div class="myth-grid">
-      <div class="myth-card">
-        <span class="myth-tag myth-tag-myth">Myth</span>
-        <p class="myth-text">I can step away from the stove for a minute — nothing will happen.</p>
-        <span class="myth-tag myth-tag-fact">Fact</span>
-        <p class="fact-text">Unattended cooking is the leading cause of Thanksgiving cooking fires. Stay in the kitchen while anything is on the stovetop, and set a timer when you're using the oven.</p>
-      </div>
-      <div class="myth-card">
-        <span class="myth-tag myth-tag-myth">Myth</span>
-        <p class="myth-text">A turkey fryer is safe as long as I've used one before.</p>
-        <span class="myth-tag myth-tag-fact">Fact</span>
-        <p class="fact-text">Fire officials generally recommend keeping fryers outdoors, on level ground and well away from the house — and making sure the turkey is fully thawed and dry before it goes in the oil.</p>
-      </div>
-      <div class="myth-card">
-        <span class="myth-tag myth-tag-myth">Myth</span>
-        <p class="myth-text">My smoke alarms are fine — I'd hear them.</p>
-        <span class="myth-tag myth-tag-fact">Fact</span>
-        <p class="fact-text">Fire officials recommend testing smoke alarms monthly. The day before a house full of guests arrives is a good day to check every one.</p>
-      </div>
-      <div class="myth-card">
-        <span class="myth-tag myth-tag-myth">Myth</span>
-        <p class="myth-text">My homeowners policy automatically covers a full rebuild after a fire.</p>
-        <span class="myth-tag myth-tag-fact">Fact</span>
-        <p class="fact-text">Standard coverage can fall short of true rebuild cost as construction prices rise — it's worth confirming your dwelling limit still matches today's costs.</p>
-      </div>
-      <div class="myth-card" style="grid-column:1/-1;">
-        <span class="myth-tag myth-tag-myth">Myth</span>
-        <p class="myth-text">Insurance only matters after something goes wrong, so there's nothing to do before the holiday.</p>
-        <span class="myth-tag myth-tag-fact">Fact</span>
-        <p class="fact-text">A quick check before guests arrive — your dwelling limit, your personal liability coverage, and whether an umbrella policy makes sense when you're hosting — is much easier than sorting it out after a claim.</p>
-      </div>
+      <div class="myth-card"><span class="myth-tag myth-tag-myth">Myth</span><p class="myth-text">My real tree still looks green, so it&rsquo;s fine.</p><span class="myth-tag myth-tag-fact">Fact</span><p class="fact-text">A tree that has dried out ignites far faster, and the longer it stays up the drier it gets. Fire officials say to keep the stand filled with water every day, keep the tree at least three feet from heaters and fireplaces, and take it down after the holidays.</p></div>
+      <div class="myth-card"><span class="myth-tag myth-tag-myth">Myth</span><p class="myth-text">Leaving the tree lights on overnight is harmless.</p><span class="myth-tag myth-tag-fact">Fact</span><p class="fact-text">Electrical lighting is a common ignition source in tree fires. Fire officials recommend turning lights off when you leave the house or go to bed, and replacing any strand with frayed wires or cracked sockets.</p></div>
+      <div class="myth-card"><span class="myth-tag myth-tag-myth">Myth</span><p class="myth-text">A candle is safe as long as I&rsquo;m in the room.</p><span class="myth-tag myth-tag-fact">Fact</span><p class="fact-text">Candle fires peak in December and January, and Christmas is the single worst day for them. Keep flames away from anything that can burn, blow them out when you leave the room or go to bed, or switch to flameless candles.</p></div>
+      <div class="myth-card"><span class="myth-tag myth-tag-myth">Myth</span><p class="myth-text">My homeowners policy covers every gift and decoration at full value.</p><span class="myth-tag myth-tag-fact">Fact</span><p class="fact-text">Personal property coverage has limits, and some valuables such as jewelry, electronics and collectibles can have lower sub-limits. A quick check before the gifts arrive tells you whether anything needs extra coverage.</p></div>
+      <div class="myth-card" style="grid-column:1/-1;"><span class="myth-tag myth-tag-myth">Myth</span><p class="myth-text">The house will be fine while we travel over the holidays.</p><span class="myth-tag myth-tag-fact">Fact</span><p class="fact-text">An empty house is where a frozen pipe or a small leak goes unnoticed. Keep the heat on, know where your main water shutoff is, have someone check in, and ask Ryan whether your policy has any vacancy conditions for longer trips.</p></div>
     </div>
-    <p class="spotlight-source">Source: National Fire Protection Association (NFPA), Thanksgiving cooking fire research and safety guidance.</p>
+    <p class="spotlight-source">Source: National Fire Protection Association (NFPA), winter holiday fire research (U.S. fire department averages, 2020&ndash;2024) and holiday safety guidance.</p>
   </div>
 </section>
+</div>
+<script src="spotlights.js"></script>
+<script>
+RASeasonal.onChange(function (r) { RASpotlight.show(r.spotlight); });
+document.addEventListener('DOMContentLoaded', function () { RASpotlight.show(RASeasonal.current().spotlight); });
+</script>
 
 <!-- PRODUCTS -->
 <section class="section">
@@ -1025,11 +993,11 @@ async function handleSpotlightSubmit(e) {
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('spotlightModal')">&times;</button>
     <div id="spotlightForm">
-      <h4>Thanksgiving Home Safety Check</h4>
-      <p style="margin-bottom:24px;">Answer a couple quick questions and Ryan will follow up on a quick check of your home coverage before the holidays — no pressure, no obligation.</p>
+      <h4 id="spModalTitle">Holiday Home Safety Check</h4>
+      <p id="spModalIntro" style="margin-bottom:24px;">Answer a couple quick questions and Ryan will follow up on a quick check of your home coverage for the holidays &mdash; no pressure, no obligation.</p>
       <form action="https://formspree.io/f/meevzzyr" method="POST" onsubmit="handleSpotlightSubmit(event)">
-        <input type="hidden" name="_subject" value="Spotlight Info Request - Thanksgiving Home Safety Check">
-        <input type="hidden" name="Campaign" value="November 2026 - Thanksgiving Cooking Fire Safety">
+        <input type="hidden" id="spModalSubject" name="_subject" value="Spotlight Info Request - Holiday Home Safety Check">
+        <input type="hidden" id="spModalCampaign" name="Campaign" value="December 2026 - Holiday Candle and Christmas Tree Fire Safety">
         <div class="form-group">
           <label>Full Name *</label>
           <input type="text" name="Full Name" placeholder="First Last" required>
@@ -1046,7 +1014,7 @@ async function handleSpotlightSubmit(e) {
         </div>
         <div class="form-group">
           <label>Anything specific you want to know?</label>
-          <textarea name="Message" placeholder="Optional — e.g. rebuild cost, liability when hosting guests, whether I need an umbrella..."></textarea>
+          <textarea id="spModalMessage" name="Message" placeholder="Optional — e.g. coverage for gifts and valuables, liability when hosting, protecting the house while traveling..."></textarea>
         </div>
         <div class="compliance-box">
           <p style="font-weight:600;color:var(--navy);margin-bottom:8px;">Acceptance</p>
