@@ -187,7 +187,7 @@
   <div class="container">
     <div class="resource-spotlight" id="resourceSpotlight">
       <div class="resource-spotlight-inner">
-        <div class="spotlight-tag">⭐ This Week's Spotlight</div>
+        <div class="spotlight-tag">⭐ Today's Spotlight</div>
         <div id="spotlightCategory"></div>
         <h3 id="spotlightName"></h3>
         <div id="spotlightBiz"></div>
@@ -951,13 +951,17 @@ var SPOTLIGHT_IDS = [
   'person-roxy-georgescu','person-jane-pavalkis','person-tamara-davis-peck','person-morgan-hildebrand',
   'person-thom-salo','person-mitzi-morris','person-kay-rowe'
 ];
-// Featured every month: this person is the spotlight during the first 7 days of each month.
+// The spotlight changes every day (at local midnight). This person is the spotlight every 3rd day; the other days walk through SPOTLIGHT_IDS in order.
 var MONTHLY_FEATURE_ID = 'person-jessica-hockensmith';
 function initResourceSpotlight(){
   if (!SPOTLIGHT_IDS.length) return;
-  var weekIndex = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
-  var id = SPOTLIGHT_IDS[weekIndex % SPOTLIGHT_IDS.length];
-  if (MONTHLY_FEATURE_ID && new Date().getDate() <= 7) id = MONTHLY_FEATURE_ID;
+  var now = new Date();
+  var dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var featureEvery = 3;
+  var featureDay = !!MONTHLY_FEATURE_ID && dayIndex % featureEvery === 0;
+  var listIndex = dayIndex - (Math.floor(dayIndex / featureEvery) + 1);
+  var id = SPOTLIGHT_IDS[listIndex % SPOTLIGHT_IDS.length];
+  if (featureDay) id = MONTHLY_FEATURE_ID;
   var card = document.getElementById(id);
   if (!card) return;
   var name = card.querySelector('h4');
