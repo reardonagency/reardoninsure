@@ -19,7 +19,10 @@
     winter: { name: 'Winter Holidays', css: 'themes/winter/theme.css', when: 'Day after Thanksgiving through January 6' },
     spring: { name: 'Spring Storm Season', css: 'themes/spring/theme.css', when: 'March 15 through June 19 (not during the Easter weeks)' },
     hearts: { name: 'Heart Month', css: 'themes/hearts/theme.css', when: 'February 1 through February 14' },
-    fall: { name: 'Fall', css: 'themes/fall/theme.css', when: 'October' }
+    fall: { name: 'Fall', css: 'themes/fall/theme.css', when: 'October' },
+    easter: { name: 'Easter', css: 'themes/easter/theme.css', when: 'The two weeks before Easter through Easter Sunday' },
+    july4: { name: 'Fourth of July', css: 'themes/july4/theme.css', when: 'June 20 through July 5' },
+    'winter-snow': { name: 'Snowy Winter', css: 'themes/winter-snow/theme.css', when: 'January 7-31 and February 15 through March 14' }
   };
   // Spotlight "Auto" windows, shown in admin.html
   var SPOTLIGHT_WHEN = {

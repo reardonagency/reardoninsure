@@ -1,0 +1,94 @@
+{
+  "id": "winter-snow",
+  "title": "Snowy Winter",
+  "credits": [
+    "The after-Christmas winter look: no holiday items.",
+    "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/winter-snow/source/ and themes/winter/source/):",
+    "  cardinal ................. \"Redcardinal.svg\" (CC0)",
+    "  pine tree ................ \"Pine-tree.png\" (CC0)",
+    "  penguin .................. \"Lemmling-Cartoon-penguin-1.svg\" (CC0)",
+    "  ice skate ................ \"Pattino architetto franc 01.svg\" (CC0)",
+    "  snow + icicles ........... shared with the Winter Holidays look (themes/winter)"
+  ],
+  "vars": {
+    "navy": "#0f3550",
+    "navyMid": "#2b7a9b",
+    "gold": "#f4c04a",
+    "goldDark": "#c78f12",
+    "goldLight": "#f8da8f",
+    "offWhite": "#f2f9fc",
+    "lightGray": "#d2e3ea",
+    "midGray": "#6f8b97",
+    "dark": "#08222f",
+    "text": "#223a46",
+    "shadowRgb": "15,53,80",
+    "goldRgb": "244,192,74"
+  },
+  "bodyBg": "#f6fbfd",
+  "navBg": "rgba(8,34,47,0.97)",
+  "navBorder": "rgba(244,192,74,0.32)",
+  "heroGradient": "linear-gradient(135deg, #08222f 0%, #0f3550 55%, #3a8fb0 100%)",
+  "blogGradients": [
+    "linear-gradient(135deg, #2b7a9b, #08222f)",
+    "linear-gradient(135deg, #08222f, #0f3550)",
+    "linear-gradient(135deg, #3a8fb0, #0f3550)",
+    "linear-gradient(135deg, #0f3550, #6fb4cf)"
+  ],
+  "overlayRgb": "8,34,47",
+  "pill": "\\2744  Winter in Colorado: stay warm and well covered",
+  "pillBg": "rgba(244,192,74,0.16)",
+  "pillBorder": "rgba(244,192,74,0.5)",
+  "hero": {
+    "img": "cardinal.png",
+    "pos": "right 5% top 80px",
+    "size": "min(8vw, 92px) auto",
+    "tablet": "70px auto",
+    "mobile": "56px auto",
+    "mobilePos": "right 3% top 74px"
+  },
+  "floor": {
+    "img": "pine.png",
+    "w": 52,
+    "h": 106,
+    "right": "9%",
+    "mw": 40,
+    "mh": 82
+  },
+  "card": {
+    "right": {
+      "img": "penguin.png",
+      "w": 52,
+      "h": 74
+    },
+    "left": {
+      "img": "skate.png",
+      "w": 70,
+      "h": 50
+    }
+  },
+  "navFringe": {
+    "img": "../winter/icicles.png",
+    "h": 20
+  },
+  "footerFringe": null,
+  "fall": {
+    "a": {
+      "img": "../winter/snow-a.png",
+      "w": 480,
+      "h": 820,
+      "dur": 70,
+      "opacity": 0.95
+    },
+    "b": {
+      "img": "../winter/snow-b.png",
+      "w": 360,
+      "h": 600,
+      "dur": 44,
+      "opacity": 0.75
+    }
+  },
+  "solid": {
+    "dark": "#0e3347",
+    "callout": "#f0f8fb"
+  }
+}

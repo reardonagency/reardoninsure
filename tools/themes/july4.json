@@ -1,0 +1,89 @@
+{
+  "id": "july4",
+  "title": "Fourth of July",
+  "credits": [
+    "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/july4/source/):",
+    "  flag ..................... \"Flag of the United States (fringed).svg\" (public domain)",
+    "  Uncle Sam hat ............ \"Uncle Sam hat.svg\" (CC0)",
+    "  sparkler ................. \"Sparkler.svg\" (CC0); firework burst drawn as plain shapes",
+    "  falling stars/sparkles ... drawn as plain shapes"
+  ],
+  "vars": {
+    "navy": "#0b2a5b",
+    "navyMid": "#1c4fa3",
+    "gold": "#f4c04a",
+    "goldDark": "#c58a0a",
+    "goldLight": "#f8da8f",
+    "offWhite": "#f5f8ff",
+    "lightGray": "#d4dcee",
+    "midGray": "#6f7f9c",
+    "dark": "#061734",
+    "text": "#25324d",
+    "shadowRgb": "11,42,91",
+    "goldRgb": "244,192,74"
+  },
+  "bodyBg": "#fafcff",
+  "navBg": "rgba(6,23,52,0.97)",
+  "navBorder": "rgba(244,192,74,0.34)",
+  "heroGradient": "linear-gradient(135deg, #061734 0%, #0b2a5b 55%, #1c4fa3 100%)",
+  "blogGradients": [
+    "linear-gradient(135deg, #1c4fa3, #061734)",
+    "linear-gradient(135deg, #b3202a, #5e0d14)",
+    "linear-gradient(135deg, #061734, #0b2a5b)",
+    "linear-gradient(135deg, #0b2a5b, #b3202a)"
+  ],
+  "overlayRgb": "6,23,52",
+  "pill": "\\1F386  Happy Fourth of July from the Reardon Agency family",
+  "pillBg": "rgba(244,192,74,0.16)",
+  "pillBorder": "rgba(244,192,74,0.5)",
+  "hero": {
+    "img": "flag.png",
+    "pos": "right 3% top 80px",
+    "size": "min(15vw, 170px) auto",
+    "tablet": "120px auto",
+    "mobile": "90px auto",
+    "mobilePos": "right 2% top 74px"
+  },
+  "floor": {
+    "img": "hat.png",
+    "w": 80,
+    "h": 62,
+    "right": "9%",
+    "mw": 60,
+    "mh": 47
+  },
+  "card": {
+    "right": {
+      "img": "burst.png",
+      "w": 62,
+      "h": 62
+    },
+    "left": {
+      "img": "sparkler.png",
+      "w": 46,
+      "h": 66
+    }
+  },
+  "navFringe": null,
+  "footerFringe": null,
+  "fall": {
+    "a": {
+      "img": "stars-a.png",
+      "w": 480,
+      "h": 820,
+      "dur": 50,
+      "opacity": 0.95
+    },
+    "b": {
+      "img": "stars-b.png",
+      "w": 360,
+      "h": 600,
+      "dur": 32,
+      "opacity": 0.85
+    }
+  },
+  "solid": {
+    "dark": "#0c2a55",
+    "callout": "#f1f5fd"
+  }
+}

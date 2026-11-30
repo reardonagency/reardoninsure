@@ -1,0 +1,89 @@
+{
+  "id": "easter",
+  "title": "Easter",
+  "credits": [
+    "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/easter/source/):",
+    "  dove in golden light ..... \"Gian Lorenzo Bernini - Dove of the Holy Spirit.svg\" (CC0)",
+    "  chicks ................... \"Chicks clipart 01.svg\" (public domain)",
+    "  falling petals ........... drawn as plain shapes",
+    "  decorated eggs ........... drawn as plain shapes"
+  ],
+  "vars": {
+    "navy": "#4b3478",
+    "navyMid": "#7a5db8",
+    "gold": "#f2c14e",
+    "goldDark": "#c59a1c",
+    "goldLight": "#f8dd8a",
+    "offWhite": "#faf7ff",
+    "lightGray": "#e3daf2",
+    "midGray": "#8b7fa6",
+    "dark": "#241638",
+    "text": "#3a2f55",
+    "shadowRgb": "75,52,120",
+    "goldRgb": "242,193,78"
+  },
+  "bodyBg": "#fdfbff",
+  "navBg": "rgba(36,22,56,0.97)",
+  "navBorder": "rgba(242,193,78,0.34)",
+  "heroGradient": "linear-gradient(135deg, #241638 0%, #4b3478 55%, #9a7fd0 100%)",
+  "blogGradients": [
+    "linear-gradient(135deg, #7a5db8, #241638)",
+    "linear-gradient(135deg, #241638, #4b3478)",
+    "linear-gradient(135deg, #c79a1c, #7a5a10)",
+    "linear-gradient(135deg, #4b3478, #b49be0)"
+  ],
+  "overlayRgb": "36,22,56",
+  "pill": "\\1F54A  Happy Easter from the Reardon Agency family",
+  "pillBg": "rgba(242,193,78,0.16)",
+  "pillBorder": "rgba(242,193,78,0.5)",
+  "hero": {
+    "img": "dove.png",
+    "pos": "right 4% top 74px",
+    "size": "min(13vw, 150px) auto",
+    "tablet": "110px auto",
+    "mobile": "84px auto",
+    "mobilePos": "right 2% top 72px"
+  },
+  "floor": {
+    "img": "chicks.png",
+    "w": 92,
+    "h": 92,
+    "right": "9%",
+    "mw": 66,
+    "mh": 66
+  },
+  "card": {
+    "right": {
+      "img": "egg2.png",
+      "w": 46,
+      "h": 64
+    },
+    "left": {
+      "img": "egg.png",
+      "w": 48,
+      "h": 66
+    }
+  },
+  "navFringe": null,
+  "footerFringe": null,
+  "fall": {
+    "a": {
+      "img": "petals-a.png",
+      "w": 480,
+      "h": 820,
+      "dur": 48,
+      "opacity": 0.95
+    },
+    "b": {
+      "img": "petals-b.png",
+      "w": 360,
+      "h": 600,
+      "dur": 31,
+      "opacity": 0.85
+    }
+  },
+  "solid": {
+    "dark": "#2e1d4a",
+    "callout": "#f6f1fd"
+  }
+}
