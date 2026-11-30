@@ -17,7 +17,9 @@
   var THEMES = {
     thanksgiving: { name: 'Thanksgiving', css: 'themes/thanksgiving/theme.css', when: 'November 1 through Thanksgiving Day' },
     winter: { name: 'Winter Holidays', css: 'themes/winter/theme.css', when: 'Day after Thanksgiving through January 6' },
-    spring: { name: 'Spring Storm Season', css: 'themes/spring/theme.css', when: 'March 15 through June 19 (not during the Easter weeks)' }
+    spring: { name: 'Spring Storm Season', css: 'themes/spring/theme.css', when: 'March 15 through June 19 (not during the Easter weeks)' },
+    hearts: { name: 'Heart Month', css: 'themes/hearts/theme.css', when: 'February 1 through February 14' },
+    fall: { name: 'Fall', css: 'themes/fall/theme.css', when: 'October' }
   };
   // Spotlight "Auto" windows, shown in admin.html
   var SPOTLIGHT_WHEN = {

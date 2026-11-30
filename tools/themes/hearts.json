@@ -1,0 +1,27 @@
+{
+  "id": "hearts",
+  "title": "Heart Month",
+  "credits": [
+    "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/hearts/source/):",
+    "  heart balloons + letter . \"Valentine's Day - Love Is In The Air.svg\" (CC0)",
+    "  stethoscope ............. \"Stethoscope.png\" (CC0)",
+    "  glossy heart + falling hearts \"Heart left-highlight jon 01.svg\" (CC0)"
+  ],
+  "vars": { "navy": "#6d1a3b", "navyMid": "#a02a55", "gold": "#f4b942", "goldDark": "#c58a14", "goldLight": "#f8d58b", "offWhite": "#fff6f8", "lightGray": "#f0d9e0", "midGray": "#9b7a86", "dark": "#2a0a16", "text": "#4a2532", "shadowRgb": "109,26,59", "goldRgb": "244,185,66" },
+  "bodyBg": "#fffafb",
+  "navBg": "rgba(42,10,22,0.97)",
+  "navBorder": "rgba(244,185,66,0.32)",
+  "heroGradient": "linear-gradient(135deg, #2a0a16 0%, #6d1a3b 55%, #b83a68 100%)",
+  "blogGradients": ["linear-gradient(135deg, #a02a55, #2a0a16)", "linear-gradient(135deg, #2a0a16, #6d1a3b)", "linear-gradient(135deg, #c24a74, #6d1a3b)", "linear-gradient(135deg, #6d1a3b, #d9668c)"],
+  "overlayRgb": "42,10,22",
+  "pill": "\\2764  Heart Month: protect the people who count on you",
+  "pillBg": "rgba(244,185,66,0.16)",
+  "pillBorder": "rgba(244,185,66,0.5)",
+  "hero": { "img": "balloons.png", "pos": "right 5% top 74px", "size": "min(10vw, 118px) auto", "tablet": "84px auto", "mobile": "66px auto", "mobilePos": "right 3% top 72px" },
+  "floor": { "img": "stethoscope.png", "w": 64, "h": 76, "right": "9%", "mw": 48, "mh": 57 },
+  "card": { "right": { "img": "heart.png", "w": 72, "h": 66 }, "left": { "img": "stethoscope.png", "w": 50, "h": 62 } },
+  "navFringe": null,
+  "footerFringe": null,
+  "fall": { "a": { "img": "hearts-a.png", "w": 480, "h": 820, "dur": 55, "opacity": 0.95 }, "b": { "img": "hearts-b.png", "w": 360, "h": 600, "dur": 36, "opacity": 0.8 } },
+  "solid": { "dark": "#3a0f22", "callout": "#fdf0f3" }
+}

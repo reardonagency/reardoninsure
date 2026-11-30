@@ -1,0 +1,11 @@
+/* ============================================================
+   FALL THEME (seasonal overlay), used in October.
+   It is the Thanksgiving look (leaves, squirrel, pumpkin; art credits are
+   in themes/thanksgiving/theme.css) with its own greeting, so only the
+   words change. Loaded LAST on every page by seasonal.js.
+   ============================================================ */
+@import url("../thanksgiving/theme.css");
+
+.hero h1::before {
+  content: "\1F342  Happy Fall from the Reardon Agency family";
+}
