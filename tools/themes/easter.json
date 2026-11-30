@@ -3,7 +3,7 @@
   "title": "Easter",
   "credits": [
     "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/easter/source/):",
-    "  dove in golden light ..... \"Gian Lorenzo Bernini - Dove of the Holy Spirit.svg\" (CC0)",
+    "  sunrise cross ............ drawn as plain shapes",
     "  chicks ................... \"Chicks clipart 01.svg\" (public domain)",
     "  falling petals ........... drawn as plain shapes",
     "  decorated eggs ........... drawn as plain shapes"
@@ -37,9 +37,9 @@
   "pillBg": "rgba(242,193,78,0.16)",
   "pillBorder": "rgba(242,193,78,0.5)",
   "hero": {
-    "img": "dove.png",
+    "img": "cross.png",
     "pos": "right 4% top 74px",
-    "size": "min(13vw, 150px) auto",
+    "size": "min(12vw, 140px) auto",
     "tablet": "110px auto",
     "mobile": "84px auto",
     "mobilePos": "right 2% top 72px"

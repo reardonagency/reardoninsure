@@ -4,7 +4,7 @@
    (see site-settings.json / admin.html). It only overrides colors and adds
    decorations; nothing in shared-styles.css is edited.
    Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/easter/source/):
-     dove in golden light ..... "Gian Lorenzo Bernini - Dove of the Holy Spirit.svg" (CC0)
+     sunrise cross ............ drawn as plain shapes
      chicks ................... "Chicks clipart 01.svg" (public domain)
      falling petals ........... drawn as plain shapes
      decorated eggs ........... drawn as plain shapes
@@ -77,19 +77,19 @@ body .cta-band p { color: rgba(75,52,120,0.75); }
 /* ---- Decoration in the top-right of every hero, added as an extra background layer on top of each hero's own pattern ---- */
 .page-hero::before {
   background-image:
-    url("dove.png"),
+    url("cross.png"),
     url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 .hero::before {
   background-image:
-    url("dove.png"),
+    url("cross.png"),
     url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M40 40L0 0h80L40 40zm0 0L0 80h80L40 40z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 .page-hero::before,
 .hero::before {
   background-repeat: no-repeat, repeat;
   background-position: right 4% top 74px, 0 0;
-  background-size: min(13vw, 150px) auto, auto;
+  background-size: min(12vw, 140px) auto, auto;
 }
 
 /* ---- Sprite standing on the floor of every hero ---- */
