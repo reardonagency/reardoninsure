@@ -1,0 +1,28 @@
+{
+  "id": "spring",
+  "title": "Spring Storm Season",
+  "credits": [
+    "Art (all CC0 / public domain, via Wikimedia Commons; originals kept in themes/spring/source/):",
+    "  sun behind storm cloud .. \"Weather icon - sun rain.svg\" (CC0)",
+    "  tulip ................... \"Tulpe tultip.svg\" (CC0)",
+    "  monarch butterfly ....... \"Danaus plexippus.svg\" (CC0)",
+    "  hail and rain layers .... drawn as plain shapes"
+  ],
+  "vars": { "navy": "#1d3f66", "navyMid": "#2f6da3", "gold": "#f4c430", "goldDark": "#c99a0a", "goldLight": "#f8dc7a", "offWhite": "#f3f8fc", "lightGray": "#d3dfeb", "midGray": "#6d8399", "dark": "#0e2238", "text": "#26384c", "shadowRgb": "29,63,102", "goldRgb": "244,196,48" },
+  "bodyBg": "#f7fbfe",
+  "navBg": "rgba(14,34,56,0.97)",
+  "navBorder": "rgba(244,196,48,0.32)",
+  "heroGradient": "linear-gradient(135deg, #0e2238 0%, #1d3f66 55%, #3b78b0 100%)",
+  "blogGradients": ["linear-gradient(135deg, #2f6da3, #0e2238)", "linear-gradient(135deg, #0e2238, #1d3f66)", "linear-gradient(135deg, #b8860b, #6b4c00)", "linear-gradient(135deg, #1d3f66, #5a9bc9)"],
+  "overlayRgb": "14,34,56",
+  "pill": "\\1F327  Spring storm season: is your roof ready?",
+  "pillBg": "rgba(244,196,48,0.16)",
+  "pillBorder": "rgba(244,196,48,0.5)",
+  "hero": { "img": "storm-sun.png", "pos": "right 3% top 80px", "size": "min(17vw, 190px) auto", "tablet": "130px auto", "mobile": "98px auto", "mobilePos": "right 2% top 74px" },
+  "floor": { "img": "tulip.png", "w": 30, "h": 104, "right": "9%", "mw": 24, "mh": 84 },
+  "card": { "right": { "img": "monarch.png", "w": 84, "h": 74 }, "left": { "img": "storm-sun.png", "w": 92, "h": 80 } },
+  "navFringe": null,
+  "footerFringe": null,
+  "fall": { "a": { "img": "hail-a.png", "w": 480, "h": 820, "dur": 16, "opacity": 0.9 }, "b": { "img": "hail-b.png", "w": 360, "h": 600, "dur": 11, "opacity": 0.7 } },
+  "solid": { "dark": "#14304d", "callout": "#f1f7fc" }
+}

@@ -113,12 +113,9 @@
     <h2>Saved seasonal looks</h2>
     <table>
       <thead><tr><th>Look</th><th>Runs on &ldquo;Auto&rdquo;</th></tr></thead>
-      <tbody>
-        <tr><td>Thanksgiving</td><td>November 1 through Thanksgiving Day</td></tr>
-        <tr><td>Winter Holidays</td><td>The day after Thanksgiving through January 6</td></tr>
-      </tbody>
+      <tbody id="themeBody"></tbody>
     </table>
-    <p class="note">Outside those dates, &ldquo;Auto&rdquo; shows the normal site. A new look (Fourth of July, spring, etc.) can be added any time by asking Claude.</p>
+    <p class="note">Dates with no look listed show the normal site. A new look can be added any time by asking Claude.</p>
   </section>
 </main>
 
@@ -170,7 +167,8 @@
   }
   function fillLibrary() {
     var thisYear = new Date().getFullYear();
-    var byId = { 'december-holiday': 'Day after Thanksgiving through December', 'november-thanksgiving': 'November, through Thanksgiving Day', 'october-cyber': 'October' };
+    var byId = RASeasonal.SPOTLIGHT_WHEN;
+    $('themeBody').innerHTML = Object.keys(RASeasonal.THEMES).map(function (k) { return '<tr><td>' + RASeasonal.THEMES[k].name + '</td><td>' + (RASeasonal.THEMES[k].when || '') + '</td></tr>'; }).join('');
     $('libBody').innerHTML = RASpotlight.ORDER.map(function (k) {
       var s = RASpotlight.SPOTLIGHTS[k];
       var stale = thisYear > s.statsAsOf ? ' <span class="pill warn">recheck</span>' : '';
