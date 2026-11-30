@@ -18,14 +18,21 @@
     winter: { name: 'Winter Holidays', css: 'themes/winter/theme.css' }
   };
   // Calendar defaults. Edit here to change when "auto" turns things on.
+  // Thanksgiving = the 4th Thursday of November. Everything "Thanksgiving" runs through that day;
+  // the Winter look and the December spotlight start the day after.
+  function thanksgivingDay(year) {
+    var first = new Date(year, 10, 1).getDay();            // weekday of Nov 1 (0 = Sunday)
+    return 1 + ((4 - first + 7) % 7) + 21;                 // date of the 4th Thursday
+  }
+  function afterThanksgiving(d) { return d.getMonth() === 10 && d.getDate() > thanksgivingDay(d.getFullYear()); }
   function autoTheme(d) {
     var m = d.getMonth() + 1, day = d.getDate();
-    if (m === 11) return 'thanksgiving';
+    if (m === 11) return afterThanksgiving(d) ? 'winter' : 'thanksgiving';
     if (m === 12 || (m === 1 && day <= 6)) return 'winter';
     return 'off';
   }
   var SPOTLIGHT_BY_MONTH = { 10: 'october-cyber', 11: 'november-thanksgiving', 12: 'december-holiday' };
-  function autoSpotlight(d) { return SPOTLIGHT_BY_MONTH[d.getMonth() + 1] || 'off'; }
+  function autoSpotlight(d) { return afterThanksgiving(d) ? 'december-holiday' : (SPOTLIGHT_BY_MONTH[d.getMonth() + 1] || 'off'); }
 
   function pick(setting, auto) { return (!setting || setting === 'auto') ? auto : setting; }
   function resolve(settings, d) {

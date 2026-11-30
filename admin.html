@@ -114,8 +114,8 @@
     <table>
       <thead><tr><th>Look</th><th>Runs on &ldquo;Auto&rdquo;</th></tr></thead>
       <tbody>
-        <tr><td>Thanksgiving</td><td>All of November</td></tr>
-        <tr><td>Winter Holidays</td><td>December 1 through January 6</td></tr>
+        <tr><td>Thanksgiving</td><td>November 1 through Thanksgiving Day</td></tr>
+        <tr><td>Winter Holidays</td><td>The day after Thanksgiving through January 6</td></tr>
       </tbody>
     </table>
     <p class="note">Outside those dates, &ldquo;Auto&rdquo; shows the normal site. A new look (Fourth of July, spring, etc.) can be added any time by asking Claude.</p>
@@ -170,8 +170,7 @@
   }
   function fillLibrary() {
     var thisYear = new Date().getFullYear();
-    var byId = {};
-    for (var m = 1; m <= 12; m++) { var id = RASeasonal.autoSpotlight(new Date(2026, m - 1, 15)); if (id !== 'off') byId[id] = MONTHS[m - 1]; }
+    var byId = { 'december-holiday': 'Day after Thanksgiving through December', 'november-thanksgiving': 'November, through Thanksgiving Day', 'october-cyber': 'October' };
     $('libBody').innerHTML = RASpotlight.ORDER.map(function (k) {
       var s = RASpotlight.SPOTLIGHTS[k];
       var stale = thisYear > s.statsAsOf ? ' <span class="pill warn">recheck</span>' : '';
