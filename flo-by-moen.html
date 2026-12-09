@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1F7J94M8TK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-1F7J94M8TK');
+</script>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#00063b">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flo by Moen Smart Water Shutoff | Reardon Agency</title>
+  <meta name="description" content="Flo by Moen smart water shutoff: catch leaks early and shut off your water automatically before a burst pipe or slow leak becomes a big claim. Learn more from Reardon Agency in Colorado Springs.">
+  <link rel="stylesheet" href="shared-styles.css">
+  <style>
+    .biz-intro { max-width: 780px; margin: 0 auto 56px; text-align: center; }
+    .biz-intro p { font-size: 1.02rem; color: var(--text); line-height: 1.8; margin-bottom: 16px; }
+
+    .coverage-grid-biz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 64px; }
+    .coverage-card { background: var(--white); border: 1.5px solid var(--light-gray); border-radius: var(--radius-md); padding: 26px; transition: all var(--transition); display: block; text-decoration: none; }
+    .coverage-card:hover { border-color: var(--gold); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .coverage-card-icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+    .coverage-card h4 { font-size: 1rem; color: var(--navy); margin-bottom: 8px; font-family: var(--font-body); font-weight: 600; }
+    .coverage-card p { font-size: 0.86rem; color: var(--mid-gray); line-height: 1.65; margin: 0; }
+    .coverage-card .coverage-link { display: inline-block; margin-top: 12px; font-size: 0.8rem; font-weight: 600; color: var(--gold-dark); }
+
+    .why-section { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 64px; }
+    .why-section h2 { margin-bottom: 20px; }
+    .why-list { list-style: none; }
+    .why-list li { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .why-list li .why-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .why-list li h5 { font-size: 0.95rem; color: var(--navy); margin-bottom: 4px; font-family: var(--font-body); font-weight: 600; }
+    .why-list li p { font-size: 0.86rem; color: var(--mid-gray); line-height: 1.6; margin: 0; }
+    .why-visual { background: linear-gradient(160deg, var(--navy) 0%, var(--dark) 100%); border-radius: var(--radius-lg); padding: 48px; text-align: center; }
+    .why-visual .why-stat { font-family: var(--font-display); font-size: 2.6rem; color: var(--gold); font-weight: 700; line-height: 1.2; }
+    .why-visual .why-stat-label { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-top: 8px; }
+
+    .personal-note { background: var(--off-white); border: 1px solid var(--light-gray); border-radius: var(--radius-md); padding: 32px 36px; text-align: center; margin-bottom: 64px; }
+    .personal-note p { color: var(--mid-gray); font-size: 0.92rem; line-height: 1.7; margin-bottom: 16px; }
+
+    .biz-cta { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%); border-radius: var(--radius-lg); padding: 56px; text-align: center; }
+    .biz-cta h2 { color: var(--navy); font-size: 2rem; margin-bottom: 12px; }
+    .biz-cta p { color: rgba(15,37,87,0.75); margin-bottom: 32px; }
+
+    .carrier-logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 64px; }
+    .carrier-logo-card { background: var(--white); border: 1.5px solid var(--light-gray); border-radius: var(--radius-md); height: 110px; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .carrier-logo-card img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+    @media (max-width: 900px) {
+      .why-section { grid-template-columns: 1fr; }
+      .coverage-grid-biz { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .carrier-logo-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .coverage-grid-biz { grid-template-columns: 1fr; }
+      .biz-cta { padding: 36px 24px; }
+    }
+  </style>
+  <script src="seasonal.js"></script> <!-- SEASONAL LOOK: seasonal.js turns the Thanksgiving / Winter themes on and off (see admin.html). Keep it as the LAST line in <head>. -->
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Reardon Agency" style="height:52px;width:auto;mix-blend-mode:lighten;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.3));">
+      <div class="nav-logo-text">REARDON <span style="color:#e8b923">AGENCY</span></div>
+    </a>
+    <button class="nav-mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+        <ul class="nav-links" id="navLinks">
+      <li class="nav-dropdown">
+        <a href="products.html">Insurance <span class="nav-caret">&#9662;</span></a>
+        <ul class="nav-dropdown-menu">
+          <li><a href="personal-lines.html">Personal Lines</a></li>
+          <li><a href="life-insurance.html">Life Insurance</a></li>
+          <li><a href="business-insurance.html">Business Insurance</a></li>
+          <li><a href="flood-insurance.html">Flood Insurance</a></li>
+          <li><a href="surety-bonds.html">Surety Bonds</a></li>
+        <li><a href="flo-by-moen.html">Flo by Moen</a></li>
+        </ul>
+      </li>
+      <li><a href="resources.html">Resources</a></li>
+      <li><a href="careers.html">Careers</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="photos.html">Socials</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="get-a-quote.html" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container page-hero-content">
+    <span class="section-label">Home Protection &middot; Colorado Springs</span>
+    <h1>Flo by Moen &mdash; Stop Water Damage Before It Starts</h1>
+    <p class="section-subtitle">Water damage is one of the most common home claims, and a burst pipe in a Colorado winter can do serious damage in minutes. Flo by Moen is a smart water shutoff that helps catch leaks early and can shut your water off automatically.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    <div class="biz-intro">
+      <p>A slow leak behind a wall, or a pipe that freezes and bursts while you're asleep or out of town, can cause serious damage before anyone notices. Flo by Moen is a smart device that installs on your home's main water line, keeps an eye on how water moves through your house, and alerts you when something looks wrong.</p>
+      <p>We share it with our clients because preventing a loss beats filing a claim. It's one of the simplest ways to protect your home, and it works alongside your homeowners policy rather than replacing it.</p>
+    </div>
+
+    <!-- WHAT IT DOES -->
+    <h2 style="text-align:center;margin-bottom:8px;">What Flo by Moen Does</h2>
+    <p style="text-align:center;color:var(--mid-gray);font-size:0.92rem;max-width:600px;margin:0 auto 32px;line-height:1.7;">Three ways it helps keep a small problem from becoming a big one.</p>
+    <div class="coverage-grid-biz">
+      <div class="coverage-card">
+        <span class="coverage-card-icon">💧</span>
+        <h4>Leak Detection</h4>
+        <p>Monitors your water use and alerts your phone when it sees something unusual, like a constant trickle or a sudden surge of water.</p>
+      </div>
+      <div class="coverage-card">
+        <span class="coverage-card-icon">🛑</span>
+        <h4>Automatic Shutoff</h4>
+        <p>Can shut your water off for you when it detects a likely leak, and you can also turn your water off or back on from your phone.</p>
+      </div>
+      <div class="coverage-card">
+        <span class="coverage-card-icon">❄️</span>
+        <h4>Frozen-Pipe Season</h4>
+        <p>Colorado cold snaps and holiday travel make burst pipes a real risk. A shutoff helps limit the damage if a pipe fails while no one is home.</p>
+      </div>
+    </div>
+
+    <!-- COMING IN JANUARY -->
+    <div class="personal-note" style="margin-bottom:64px;">
+      <h3 style="margin-bottom:10px;">🗓️ Coming in January 2027</h3>
+      <p>Moen is adding a monthly subscription so you can get the Flo Shutoff for one low monthly price, with installation options where available. Details are expected after the first of the year, so check back here in January.</p>
+    </div>
+
+    <!-- WHY -->
+    <div class="why-section">
+      <div>
+        <h2>Why It's Worth a Look</h2>
+        <ul class="why-list">
+          <li>
+            <span class="why-icon">🏡</span>
+            <div><h5>Water Damage Is Common</h5><p>Water damage and frozen pipes are among the most common reasons homeowners file claims.</p></div>
+          </li>
+          <li>
+            <span class="why-icon">⏱️</span>
+            <div><h5>Minutes Matter</h5><p>The sooner the water stops, the less there is to repair, and the less disruption for your family.</p></div>
+          </li>
+          <li>
+            <span class="why-icon">📱</span>
+            <div><h5>Control From Your Phone</h5><p>Check on your water and shut it off from anywhere, which is handy when you travel or own a second home.</p></div>
+          </li>
+          <li>
+            <span class="why-icon">🛡️</span>
+            <div><h5>It Works With Your Policy</h5><p>A shutoff doesn't replace homeowners coverage. Ask us at your next review whether a water-protection device matters for your policy.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual">
+        <div class="why-stat">Prevent the Loss</div>
+        <div class="why-stat-label">A smart shutoff on your main water line</div>
+      </div>
+    </div>
+
+    <!-- CROSS-SELL NOTE -->
+    <div class="personal-note">
+      <p>Protecting your home starts with the right coverage. If you haven't reviewed your home, auto, or umbrella policies recently, it's a good time to do both at once.</p>
+      <a href="personal-lines.html" class="btn btn-outline" style="border-color:var(--navy);color:var(--navy);">See Home, Auto &amp; Umbrella Options &rarr;</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="biz-cta">
+      <h2>Ready to Protect Your Home From Water Damage?</h2>
+      <p style="max-width:520px;margin-left:auto;margin-right:auto;">Use this link to learn more and order from Moen. It's the link Moen set up for our agency.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://zecb6yhbb.cc.rs6.net/tn.jsp?f=001FDeT8pryH3_YqowbS11NAa5OmW92XNrKs0ZG_1IYq67CC-f557z6D4JeXcUXbZNM5vLg4obbhWNYnLCrNHLa1hmbeYneCsnc28E9O47atSgWmVwImWP6vrXMZz6xZt-Uvw6C8cxPbUQK949yXXSQ0djwbkLOZGiaURZxfDMXMjcQQDl4amUFJM5oZ9SMotq5v706Hicwj6nA49lSeg07cUXuRtst9tc-zBhGuq42Ap2u-7lQc_lc5VgtEAviXPwp6R1DO3VPjgW6OSQOdx5iiRMV-KjGhW5G&amp;c=3OLrj-k2Uhl7jYd4-By9t1E194xGWVfXnRLxv_B6gQ3iZCAFF__gZg==&amp;ch=pD20gmpbL7K6epM6Uh5vySOfHM3u0nJCN5UopnPPvLG-_4kivQFFQg==" target="_blank" rel="noopener sponsored" class="btn btn-navy">Get Flo by Moen &rarr;</a>
+        <a href="get-a-quote.html" class="btn btn-outline" style="border-color:var(--navy);color:var(--navy);">Review My Home Coverage</a>
+      </div>
+      <p style="font-size:0.78rem;margin:28px auto 0;max-width:560px;color:rgba(15,37,87,0.65);">Flo by Moen is made and sold by Moen, a separate company. Pricing, installation and availability are set by Moen.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:flex-end;gap:16px;margin-bottom:16px;">
+          <img src="ryan-headshot.jpg" alt="Ryan Reardon" style="height:72px;width:72px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid rgba(232,185,35,0.4);flex-shrink:0;">
+          <img src="logo.png" alt="Reardon Agency" style="height:72px;width:auto;mix-blend-mode:lighten;filter:drop-shadow(0 4px 16px rgba(0,0,0,0.4));">
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:white;">REARDON <span style="color:#e8b923">AGENCY</span> LLC</div>
+        <p>Protecting Colorado Springs families and businesses with personalized Farmers Insurance coverage.</p>
+      </div>
+      <div class="footer-col"><h5>Products</h5><ul><li><a href="personal-lines.html">Home &amp; Auto</a></li><li><a href="life-insurance.html">Life Insurance</a></li><li><a href="business-insurance.html">Business Insurance</a></li><li><a href="flood-insurance.html">Flood Insurance</a></li><li><a href="surety-bonds.html">Surety Bonds</a></li><li><a href="flo-by-moen.html">Flo by Moen</a></li><li><a href="products.html">All Products</a></li></ul></div>
+      <div class="footer-col"><h5>Agency</h5><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="resources.html">Resources</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Legal</h5><ul><li><a href="#" onclick="openModal('privacyModal');return false;" style="cursor:pointer;">Privacy Policy</a></li><li><a href="#" onclick="openModal('termsModal');return false;" style="cursor:pointer;">Terms &amp; Conditions</a></li></ul></div>
+      <div class="footer-col"><h5>Connect</h5><ul><li><a href="https://www.facebook.com/ReardonAgency/" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/reardonagency/" target="_blank">Instagram</a></li><li><a href="https://www.linkedin.com/in/ryanjreardon" target="_blank">LinkedIn</a></li><li><a href="https://share.google/J7KemBPiwQ5EY9ncg" target="_blank">Google Reviews</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Reardon Agency LLC. All rights reserved. Reardon Agency LLC is an independent contractor agency of Farmers Insurance.</p>
+      <p>Agency License #920206 &nbsp;|&nbsp; NPN: 21766210</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TERMS MODAL -->
+<div class="modal-overlay" id="termsModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('termsModal')">&times;</button>
+    <h4>Terms &amp; Conditions</h4>
+    <p>By providing your mobile phone number and checking this box you consent to receive SMS/MMS messages from REARDON AGENCY related to schedule reminders, policy updates, document deadlines and new insurance quotes. Message frequency may vary. Standard message and data rates may apply depending on your carrier. You may opt out of receiving text messages at any time by replying with &ldquo;STOP&rdquo; to any text message you receive from us. After opting out, you will receive a confirmation message, and we will cease sending text messages to your number. If you need assistance or have questions about our text service, reply with &ldquo;HELP&rdquo; to any text message you receive, or contact our customer support team at (719) 204-8190. Your phone number will be handled in accordance with our Privacy Policy.</p>
+  </div>
+</div>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('privacyModal')">&times;</button>
+    <h4>Privacy Policy</h4>
+    <p>We do not pass any individual&rsquo;s consent to receive text messages from REARDON AGENCY to any third party. We do not share phone numbers with third parties for the purpose of allowing those third parties to send messages. No mobile opt-in data will be shared with third parties.</p>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) closeModal(overlay.id);
+  });
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(function(m) {
+      closeModal(m.id);
+    });
+  }
+});
+</script>
+
+<!-- COMPASS: Find What You Need -->
+<style>
+.compass-fab {
+  position: fixed; bottom: 24px; right: 24px; z-index: 2000;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  color: var(--gold); border: 2px solid rgba(232,185,35,0.4);
+  font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s ease;
+}
+.compass-fab:hover { transform: scale(1.08); }
+.compass-overlay { display: none; position: fixed; inset: 0; background: rgba(10,22,40,0.35); z-index: 1998; }
+.compass-overlay.open { display: block; }
+.compass-panel {
+  display: none; position: fixed; bottom: 92px; right: 24px; z-index: 1999;
+  width: min(360px, calc(100vw - 48px)); background: var(--white);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 20px;
+  border: 1px solid var(--light-gray);
+}
+.compass-panel.open { display: block; }
+.compass-panel-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
+.compass-panel-header strong { color: var(--navy); font-size: 0.98rem; display: block; }
+.compass-panel-sub { font-size: 0.76rem; color: var(--mid-gray); }
+.compass-close { background: none; border: none; font-size: 1.3rem; color: var(--mid-gray); cursor: pointer; line-height: 1; }
+.compass-input {
+  width: 100%; padding: 11px 14px; border: 1.5px solid var(--light-gray); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 12px;
+}
+.compass-input:focus { outline: none; border-color: var(--navy-mid); box-shadow: 0 0 0 3px rgba(26,58,143,0.1); }
+.compass-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.compass-chip {
+  font-size: 0.76rem; font-weight: 600; color: var(--navy); background: var(--off-white);
+  border: 1px solid var(--light-gray); border-radius: 100px; padding: 6px 12px; cursor: pointer;
+}
+.compass-chip:hover { border-color: var(--gold); background: rgba(232,185,35,0.1); }
+.compass-results { max-height: 260px; overflow-y: auto; }
+.compass-result {
+  display: block; padding: 10px 12px; border-radius: var(--radius-sm); text-decoration: none;
+  margin-bottom: 6px; border: 1px solid transparent;
+}
+.compass-result:hover, .compass-result.active { background: var(--off-white); border-color: var(--light-gray); }
+.compass-result-title { font-size: 0.86rem; font-weight: 600; color: var(--navy); }
+.compass-result-desc { font-size: 0.76rem; color: var(--mid-gray); margin-top: 2px; }
+.compass-no-results { font-size: 0.82rem; color: var(--mid-gray); padding: 12px 4px; }
+@media (max-width: 480px) {
+  .compass-fab { bottom: 16px; right: 16px; width: 50px; height: 50px; font-size: 1.3rem; }
+  .compass-panel { right: 16px; left: 16px; width: auto; bottom: 78px; }
+}
+</style>
+<div class="compass-overlay" id="compassOverlay" onclick="compassToggle()"></div>
+<div class="compass-panel" id="compassPanel">
+  <div class="compass-panel-header">
+    <div>
+      <strong>Find What You Need</strong><br>
+      <span class="compass-panel-sub">Site guide &middot; jumps you to the right page</span>
+    </div>
+    <button type="button" class="compass-close" onclick="compassToggle()" aria-label="Close">&times;</button>
+  </div>
+  <input type="text" id="compassInput" class="compass-input" placeholder="e.g. &quot;get a quote&quot; or &quot;careers&quot;" oninput="compassSearch()" onkeydown="compassKeydown(event)">
+  <div class="compass-chips">
+    <button type="button" class="compass-chip" onclick="compassGo('get-a-quote.html')">Get a Quote</button>
+    <button type="button" class="compass-chip" onclick="compassGo('business-insurance.html')">Business Insurance</button>
+    <button type="button" class="compass-chip" onclick="compassGo('careers.html')">Careers</button>
+    <button type="button" class="compass-chip" onclick="compassGo('resources.html')">Resources</button>
+  </div>
+  <div class="compass-results" id="compassResults"></div>
+</div>
+<button type="button" class="compass-fab" id="compassFab" aria-label="Find what you need" onclick="compassToggle()">🧭</button>
+<script>
+var COMPASS_INDEX = [
+  {title:'Home', url:'index.html', desc:'Homepage overview', keywords:'home overview main'},
+  {title:'Get a Quote', url:'get-a-quote.html', desc:'Every quote path in one place', keywords:'quote get a quote free quote start'},
+  {title:'Personal Lines (Home, Auto, Umbrella)', url:'personal-lines.html', desc:'Home, auto, and umbrella coverage', keywords:'home auto umbrella personal lines car house'},
+  {title:'Life Insurance', url:'life-insurance.html', desc:'Term, whole, universal life options', keywords:'life insurance term whole universal final expense'},
+  {title:'Business Insurance', url:'business-insurance.html', desc:'Coverage for business owners', keywords:'business insurance commercial liability workers comp bop'},
+  {title:'Business Insurance Quote', url:'business-insurance-quote.html', desc:'Get a business insurance quote', keywords:'business quote artisan contractor retail office workers comp'},
+  {title:'Flood Insurance', url:'flood-insurance.html', desc:'NFIP and private flood coverage, residential, commercial & HOA', keywords:'flood insurance nfip neptune commercial hoa flood zone'},
+  {title:'Flo by Moen', url:'flo-by-moen.html', desc:'Smart water shutoff that detects leaks and helps prevent water damage', keywords:'flo moen water shutoff leak detection frozen pipes water damage smart home'},
+  {title:'Surety Bonds', url:'surety-bonds.html', desc:'Surety bonds through CNA Surety: contract, license, court, fidelity and more', keywords:'surety bond bonds bonding cna surety contractor license permit'},
+  {title:'Bid, Performance & Payment Bonds', url:'contract-bonds.html', desc:'Contract surety bonds for contractors, Fast Track up to $1M', keywords:'bid bond performance bond payment bond contract surety contractor construction public works fast track'},
+  {title:'Employee Dishonesty Bonds', url:'employee-dishonesty-bonds.html', desc:'Fidelity, non-profit and janitorial service bonds up to $200,000', keywords:'employee dishonesty fidelity bond employee theft janitorial non-profit crime'},
+  {title:'Lost Note & Lost Water Stock Bonds', url:'lost-instrument-bonds.html', desc:'Lost note, deed of trust and lost water stock bonds', keywords:'lost note lost deed of trust lost water stock lost instrument ditch company bond'},
+  {title:'License & Permit Bonds', url:'license-permit-bonds.html', desc:'License, permit, highway and right-of-way bonds', keywords:'license bond permit bond highway permit right of way public official bond'},
+  {title:'Court & Fiduciary Bonds', url:'court-fiduciary-bonds.html', desc:'Probate, guardian, conservator and court bonds', keywords:'court bond fiduciary probate guardian conservator executor appeal bond'},
+  {title:'H-2A Farm Labor Bonds', url:'farm-labor-bonds.html', desc:'Farm labor contractor bonds for H-2A workers', keywords:'farm labor h-2a labor contractor bond agriculture farm ranch'},
+  {title:'Cybersecurity', url:'business-insurance.html#cybersecurity', desc:'Cyber risk facts and myths for business owners', keywords:'cyber cybersecurity data breach ransomware phishing hacking cyber liability identity theft'},
+  {title:'Home / Auto / Life Quote Form', url:'quote.html', desc:'Request a personal insurance quote', keywords:'quote form home auto life request'},
+  {title:'Resources', url:'resources.html', desc:'Ryan\'s trusted network of local professionals', keywords:'resources network referral realtor lender contractor plumber electrician attorney cpa cleaning'},
+  {title:'Careers', url:'careers.html', desc:'Job openings at Reardon Agency', keywords:'careers jobs hiring apply employment work here'},
+  {title:'Blog', url:'blog.html', desc:'Insurance articles and guides', keywords:'blog articles guides learn'},
+  {title:'Socials', url:'photos.html', desc:'Follow along on Instagram, Facebook, LinkedIn', keywords:'socials photos instagram facebook linkedin follow feed'},
+  {title:'About Ryan', url:'about.html', desc:'Meet your local agent', keywords:'about ryan reardon agent bio'},
+  {title:'Contact', url:'contact.html', desc:'Call, text, or message Ryan directly', keywords:'contact phone email call message reach'},
+  {title:'Sola Wind & Hail (Products)', url:'products.html', desc:'Specialty wind & hail coverage via Sola', keywords:'sola wind hail specialty products'},
+  {title:'Umbrella Policy Guide', url:'blog-umbrella-policy.html', desc:'Why an umbrella policy matters', keywords:'umbrella policy extra liability'},
+  {title:'Term vs. Whole Life', url:'blog-term-vs-whole-life.html', desc:'Comparing life insurance types', keywords:'term whole life insurance compare'},
+  {title:'Uninsured Drivers', url:'blog-uninsured-drivers.html', desc:'The Colorado uninsured driver problem', keywords:'uninsured drivers colorado auto'},
+  {title:'Hail Season Colorado', url:'blog-hail-season-colorado.html', desc:'What to watch for on home & auto', keywords:'hail season colorado storm damage'},
+  {title:'Replacement Cost', url:'blog-replacement-cost.html', desc:'What replacement cost means for home coverage', keywords:'replacement cost home insurance'},
+  {title:'Roof Age & Wind/Hail Deductibles', url:'blog-roof-age-deductibles.html', desc:'Roof age, scheduled roof settlement, and Colorado\'s split wind/hail deductible', keywords:'roof age scheduled actual cash value wind hail deductible split sola tapco buydown'},
+  {title:'Annual Insurance Review', url:'blog-annual-review.html', desc:'How to review your coverage every year', keywords:'annual review checklist policy'},
+  {title:'Commercial Coverage Gaps', url:'blog-commercial-coverage-gaps.html', desc:'Coverage gaps costing small businesses money', keywords:'commercial coverage gaps business'}
+];
+var compassOpenState = false;
+function compassToggle(){
+  compassOpenState = !compassOpenState;
+  document.getElementById('compassPanel').classList.toggle('open', compassOpenState);
+  document.getElementById('compassOverlay').classList.toggle('open', compassOpenState);
+  if (compassOpenState) {
+    document.getElementById('compassInput').focus();
+    compassSearch();
+  }
+}
+function compassGo(url){ window.location.href = url; }
+function compassSearch(){
+  var q = document.getElementById('compassInput').value.toLowerCase().trim();
+  var results = document.getElementById('compassResults');
+  var list;
+  if (q) {
+    list = COMPASS_INDEX.filter(function(item){
+      return item.title.toLowerCase().indexOf(q) !== -1 || item.keywords.indexOf(q) !== -1 || item.desc.toLowerCase().indexOf(q) !== -1;
+    });
+  } else {
+    list = COMPASS_INDEX.slice(0, 6);
+  }
+  if (list.length === 0) {
+    results.innerHTML = '<div class="compass-no-results">No matches &mdash; <a href="contact.html">contact Ryan directly</a>.</div>';
+    return;
+  }
+  results.innerHTML = list.slice(0, 6).map(function(item, i){
+    return '<a href="' + item.url + '" class="compass-result' + (i === 0 ? ' active' : '') + '"><div class="compass-result-title">' + item.title + '</div><div class="compass-result-desc">' + item.desc + '</div></a>';
+  }).join('');
+}
+function compassKeydown(e){
+  if (e.key === 'Enter') {
+    var first = document.querySelector('.compass-result');
+    if (first) window.location.href = first.getAttribute('href');
+  } else if (e.key === 'Escape') {
+    compassToggle();
+  }
+}
+</script>
+
+</body>
+</html>
